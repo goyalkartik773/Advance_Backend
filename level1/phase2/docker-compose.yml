@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: ./Backend
+    ports:
+      - "8000:5000"
+  frontend: 
+    build: ./Frontend/vite-project
+    ports:
+      - "5173:5000"
+  redis: 
+    image: redis 
