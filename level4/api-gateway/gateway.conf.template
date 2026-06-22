@@ -1,0 +1,21 @@
+server {
+    listen 80;
+
+    location /auth/ {
+        proxy_pass http://auth-service:5001/;
+        proxy_set_header X-Gateway-Name "${GATEWAY_NAME}";
+        proxy_set_header Host $host;
+    }
+
+    location /products/ {
+        proxy_pass http://product-service:5002/;
+        proxy_set_header X-Gateway-Name "${GATEWAY_NAME}";
+        proxy_set_header Host $host;
+    }
+
+    location /orders/ {
+        proxy_pass http://order-service:5003/;
+        proxy_set_header X-Gateway-Name "${GATEWAY_NAME}";
+        proxy_set_header Host $host;
+    }
+}
